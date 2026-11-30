@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>AATAX API test app</title>
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+    <body>
+        <header class="top">
+            <div class="brand">
+                <span class="mark" aria-hidden="true">◆</span>
+                <span class="name">AATAX API test app</span>
+            </div>
+            <div id="whoami" class="whoami">Connecting…</div>
+            <nav class="topnav">
+                <button type="button" class="ghost" data-open="log">Call log</button>
+                <button type="button" class="ghost" data-open="settings">Settings</button>
+            </nav>
+        </header>
+
+        <div id="banner" class="banner" hidden></div>
+
+        <main class="layout">
+            <aside class="side">
+                <div class="side-head">
+                    <h2>Clients</h2>
+                    <button type="button" class="ghost small" id="reload-clients">Reload</button>
+                </div>
+                <button type="button" class="primary block" data-open="add-client">+ Add a client</button>
+                <label class="check small-check"><input type="checkbox" id="show-archived" checked /> Show archived</label>
+                <ul id="clients" class="client-list"></ul>
+            </aside>
+
+            <section class="work" id="work">
+                <div class="empty">
+                    <p class="big">Pick a client</p>
+                    <p>Records, quarterly updates and year end for them go through AATAX’s practice API.</p>
+                </div>
+            </section>
+        </main>
+
+        <dialog id="settings" class="sheet">
+            <form method="dialog" id="settings-form">
+                <h2>Settings</h2>
+                <p class="muted">The key stays on this app’s server (data/config.json). The page never sees it.</p>
+                <label>AATAX API base
+                    <input name="baseUrl" type="url" required />
+                </label>
+                <label>API key <span class="muted" id="key-start"></span>
+                    <input name="apiKey" type="password" placeholder="Paste a new key to replace it" autocomplete="off" />
+                </label>
+                <label>Acting user (sent as X-Acting-User)
+                    <input name="actingUser" maxlength="100" />
+                </label>
+                <div class="row end">
+                    <button type="button" class="ghost" value="cancel" data-close>Cancel</button>
+                    <button type="submit" class="primary" value="save">Save</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="add-client" class="sheet">
+            <form id="add-client-form">
+                <h2>Add a client</h2>
+                <p class="muted">AATAX adds them to the practice and asks HMRC for their authorisation straight away. In the sandbox, use an HMRC test person’s NI number and postcode.</p>
+                <div class="form-grid two">
+                    <label>First name<input name="firstName" required maxlength="100" /></label>
+                    <label>Last name<input name="lastName" required maxlength="100" /></label>
+                    <label>NI number<input name="nino" required placeholder="QQ123456C" /></label>
+                    <label>Postcode<input name="postcode" required /></label>
+                    <label>Email<input name="email" type="email" required /></label>
+                    <label>UTR (optional)<input name="utr" inputmode="numeric" maxlength="10" /></label>
+                </div>
+                <div class="row end">
+                    <button type="button" class="ghost" data-close>Cancel</button>
+                    <button type="submit" class="primary">Add client</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="edit-client" class="sheet">
+            <form id="edit-client-form">
+                <h2>Edit client</h2>
+                <p class="muted">Only the name, email and phone change through the API. The NI number and UTR are changed in AATAX.</p>
+                <div class="form-grid two">
+                    <label>First name<input name="firstName" required maxlength="100" /></label>
+                    <label>Last name<input name="lastName" required maxlength="100" /></label>
+                    <label>Email<input name="email" type="email" required /></label>
+                    <label>Phone (blank clears it)<input name="phone" maxlength="20" /></label>
+                </div>
+                <div class="row end">
+                    <button type="button" class="ghost" data-close>Cancel</button>
+                    <button type="submit" class="primary">Save</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="log" class="sheet wide">
+            <div class="row between">
+                <h2>Calls to AATAX</h2>
+                <button type="button" class="ghost" data-close>Close</button>
+            </div>
+            <table class="grid">
+                <thead><tr><th>When</th><th>Call</th><th>Status</th><th>Code</th><th>ms</th><th>Request id</th></tr></thead>
+                <tbody id="log-rows"></tbody>
+            </table>
+        </dialog>
+
+        <script src="/app.js" type="module"></script>
+    </body>
+</html>

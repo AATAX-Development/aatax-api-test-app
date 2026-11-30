@@ -1,0 +1,13 @@
+{
+    "name": "aatax-api-test-app",
+    "version": "0.1.0",
+    "private": true,
+    "description": "A small practice app that uses AATAX through its practice API, for testing the API end to end.",
+    "type": "module",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}
